@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hertsmere December 2025 Wrapped</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Recoleta';
+            font-weight: 900;
+            font-style: normal;
+            src: local('Recoleta Black');
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --albatross-green: #368E6F;
+            --albatross-green-rgb: 52, 142, 111;
+            --albatross-pink: #F0AEBE;
+            --albatross-yellow: #FFE6A1;
+            --bg-dark-1: #0d1f19;
+            --bg-dark-2: #1e3a2f;
+            --text-white: #FFFFFF;
+            --accent-red: #ef4444;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 100%);
+            color: var(--text-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--albatross-green) 0%, var(--albatross-pink) 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 40px;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            pointer-events: none;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+            position: relative;
+        }
+        
+        .slide.exiting {
+            transform: translateX(-100px);
+        }
+        
+        .logo {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            font-family: 'Recoleta', 'Georgia', serif;
+            font-weight: 900;
+            font-size: 24px;
+            color: var(--text-white);
+            letter-spacing: -0.5px;
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .nav-buttons {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--albatross-green);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-btn:hover {
+            background: var(--albatross-pink);
+            transform: scale(1.1);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .nav-btn:disabled:hover {
+            transform: scale(1);
+            background: var(--albatross-green);
+        }
+        
+        h1 {
+            font-family: 'Recoleta', 'Georgia', serif;
+            font-weight: 900;
+            font-size: clamp(48px, 8vw, 120px);
+            line-height: 0.9;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: -2px;
+        }
+        
+        h2 {
+            font-weight: 700;
+            font-size: clamp(25px, 4vw, 35px);
+            margin-bottom: 20px;
+            text-align: center;
+            background: var(--albatross-yellow);
+            color: var(--bg-dark-1);
+            padding: 10px 30px;
+            display: inline-block;
+            border-radius: 4px;
+        }
+        
+        h3 {
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--albatross-pink);
+        }
+        
+        .big-number {
+            font-family: 'Recoleta', 'Georgia', serif;
+            font-weight: 900;
+            font-size: clamp(60px, 12vw, 180px);
+            line-height: 1;
+            color: var(--albatross-green);
+            margin: 20px 0;
+            text-align: center;
+            letter-spacing: -3px;
+        }
+        
+        .subtitle {
+            font-size: clamp(16px, 2.5vw, 24px);
+            font-weight: 400;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .stat-box {
+            background: rgba(var(--albatross-green-rgb), 0.1);
+            border: 2px solid var(--albatross-green);
+            border-radius: 12px;
+            padding: 30px 40px;
+            margin: 20px 0;
+            text-align: center;
+            min-width: 280px;
+        }
+        
+        .stat-box-label {
+            font-size: 14px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+        
+        .stat-box-value {
+            font-family: 'Recoleta', 'Georgia', serif;
+            font-weight: 900;
+            font-size: 48px;
+            color: var(--albatross-green);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px 0;
+        }
+        
+        .pie-chart-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+        
+        canvas {
+            max-width: 100%;
+        }
+        
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 30px 0;
+        }
+        
+        .insight-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 4px solid var(--albatross-pink);
+        }
+        
+        .insight-box p {
+            margin-top: 10px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid var(--accent-red);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+        
+        .warning-box h3 {
+            color: var(--accent-red);
+            margin-bottom: 15px;
+        }
+        
+        .warning-box p {
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 60px 20px;
+            }
+            
+            .logo {
+                top: 20px;
+                right: 20px;
+                font-size: 18px;
+            }
+            
+            .slide-number {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .nav-buttons {
+                bottom: 20px;
+            }
+            
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active" data-slide="1">
+            <div class="logo">Albatross</div>
+            <h1>December<br>2025<br>Wrapped</h1>
+            <p class="subtitle">Your month in marketing</p>
+            <div class="slide-number">01 / 12</div>
+        </div>
+
+        <!-- Slide 2: The Headline -->
+        <div class="slide" data-slide="2">
+            <div class="logo">Albatross</div>
+            <h2>The Headline</h2>
+            <div class="big-number">+93.71%</div>
+            <p class="subtitle">Visitor booking page views vs December 2024<br><br>Traffic nearly doubled when we needed it most</p>
+            <div class="slide-number">02 / 12</div>
+        </div>
+
+        <!-- Slide 3: The Investment -->
+        <div class="slide" data-slide="3">
+            <div class="logo">Albatross</div>
+            <h2>The Investment</h2>
+            <div class="big-number">£1,465</div>
+            <p class="subtitle">Total ad spend across 5 campaigns<br><br>Delivering 3,777 clicks through to the website + 24 leads</p>
+            <div class="slide-number">03 / 12</div>
+        </div>
+
+        <!-- Slide 4: Campaign Breakdown Pie Chart -->
+        <div class="slide" data-slide="4">
+            <div class="logo">Albatross</div>
+            <h2>Where The Budget Went</h2>
+            <div class="pie-chart-container">
+                <canvas id="campaignPieChart"></canvas>
+            </div>
+            <p class="subtitle">Green fees dominated December spend at 42%, followed by winter societies and Christmas lunches</p>
+            <div class="slide-number">04 / 12</div>
+        </div>
+
+        <!-- Slide 5: The Spike -->
+        <div class="slide" data-slide="5">
+            <div class="logo">Albatross</div>
+            <h2>The Spike</h2>
+            <p class="subtitle" style="margin-bottom: 40px;">28-31 December booking page views</p>
+            <div class="big-number">+209%</div>
+            <div class="stat-box" style="max-width: 500px;">
+                <div class="stat-box-value">1,271</div>
+                <p style="margin-top: 10px;">views in a single week, up 209% on the previous year</p>
+            </div>
+            <div class="slide-number">05 / 12</div>
+        </div>
+
+        <!-- Slide 6: What Worked -->
+        <div class="slide" data-slide="6">
+            <div class="logo">Albatross</div>
+            <h2>What Worked</h2>
+            <div class="two-col">
+                <div class="insight-box">
+                    <h3>Green Fee Campaign</h3>
+                    <p>✅ £617 spend → 2,292 clicks at £0.27 each</p>
+                    <p>✅ Drove 93.71% increase in visitor booking traffic</p>
+                    <p>✅ Direct correlation between ad spend and booking intent</p>
+                </div>
+                <div class="insight-box">
+                    <h3>Dogs Welcome</h3>
+                    <p>✅ £145 spend → 810 clicks at just £0.18 each</p>
+                    <p>✅ Most efficient traffic campaign of the month</p>
+                    <p>✅ Hyper-local targeting: 2km radius around the club</p>
+                    <p>✅ Hopefully driving more visitors with furry friends in 2026</p>
+                </div>
+            </div>
+            <div class="slide-number">06 / 12</div>
+        </div>
+
+        <!-- Slide 7: What We Can't Track -->
+        <div class="slide" data-slide="7">
+            <div class="logo">Albatross</div>
+            <h2>What We Can't Track</h2>
+            <p class="subtitle" style="margin-bottom: 30px;">The Leads Problem</p>
+            <div class="stats-grid" style="max-width: 900px;">
+                <div class="stat-box">
+                    <div class="stat-box-label">Flexible Membership</div>
+                    <div class="stat-box-value">15</div>
+                    <p style="margin-top: 10px; font-size: 13px;">leads at £11.47 CPL</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Winter Societies</div>
+                    <div class="stat-box-value">9</div>
+                    <p style="margin-top: 10px; font-size: 13px;">leads at £30.52 CPL</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Christmas Lunches</div>
+                    <div class="stat-box-value">675</div>
+                    <p style="margin-top: 10px; font-size: 13px;">clicks at £0.38 each</p>
+                </div>
+            </div>
+            <div class="warning-box">
+                <h3>We Don't Know If They Converted</h3>
+                <p>The problem isn't the ads, it's the follow-up gap. No tracking of which leads were called. No record of contact attempts. No closed-loop from lead → call → booking → revenue.</p>
+                <p style="margin-top: 15px;"><strong>The 2026 Priority:</strong> Every lead gets 5 contact attempts minimum. Track everything: lead captured → call attempts → outcome → revenue attributed.</p>
+            </div>
+            <div class="slide-number">07 / 12</div>
+        </div>
+
+        <!-- Slide 8: Email Marketing -->
+        <div class="slide" data-slide="8">
+            <div class="logo">Albatross</div>
+            <h2>Email Marketing Performance</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-box-label">Emails Delivered</div>
+                    <div class="stat-box-value">124,483</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Open Rate</div>
+                    <div class="stat-box-value">27.6%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Total Opens</div>
+                    <div class="stat-box-value">34,359</div>
+                </div>
+            </div>
+            <div class="insight-box" style="max-width: 800px; margin: 30px auto;">
+                <h3>Industry Context</h3>
+                <p>Golf industry average open rate: 22-25%</p>
+                <p>Our 27.6% open rate outperforms industry benchmark by 10-20%</p>
+                <p>9 email campaigns sent (average 2.25 per week)</p>
+                <p style="margin-top: 15px;"><strong>Strong engagement during the busiest inbox period of the year</strong></p>
+            </div>
+            <div class="slide-number">08 / 12</div>
+        </div>
+
+        <!-- Slide 9: Key Email Sends -->
+        <div class="slide" data-slide="9">
+            <div class="logo">Albatross</div>
+            <h2>December Email Campaigns</h2>
+            <div style="max-width: 700px; text-align: left;">
+                <div style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <strong>• Christmas Eve Email</strong> (24 Dec)
+                </div>
+                <div style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <strong>• December Flexi Membership Offer Last Call</strong> (26 Dec)
+                </div>
+                <div style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <strong>• New Year Email</strong> (31 Dec)
+                </div>
+                <div style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <strong>• December Green Fees Offer</strong> (18 Dec + resend 22 Dec)
+                </div>
+                <div style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <strong>• December Tee Times</strong> (12 Dec)
+                </div>
+                <div style="padding: 15px 0;">
+                    <strong>• Festive Christmas Lunches</strong> (3 Dec)
+                </div>
+            </div>
+            <p class="subtitle" style="margin-top: 40px;">Consistent presence throughout December maintained strong engagement</p>
+            <div class="slide-number">09 / 12</div>
+        </div>
+
+        <!-- Slide 10: Last Minute Reality -->
+        <div class="slide" data-slide="10">
+            <div class="logo">Albatross</div>
+            <h2>The Last-Minute Reality</h2>
+            <div class="insight-box" style="max-width: 900px; margin-bottom: 30px;">
+                <h3>The Honest Truth About December</h3>
+                <p>Several campaigns were turned around in days, not weeks. Flexible membership, winter societies, and last-minute green fee offers all built and launched under tight deadlines.</p>
+            </div>
+            <div class="two-col">
+                <div class="insight-box">
+                    <h3>Why This Matters</h3>
+                    <p>• Strategy gets rushed</p>
+                    <p>• Creative gets compromised</p>
+                    <p>• Testing gets skipped</p>
+                    <p>• Optimisation suffers</p>
+                    <p style="margin-top: 15px;">It's hard to deliver consistently brilliant work when everything is ad hoc and last-minute.</p>
+                </div>
+                <div class="insight-box">
+                    <h3>What We're Working On</h3>
+                    <p><strong>Three-month rolling campaign plans.</strong></p>
+                    <p style="margin-top: 15px;">We're working with the senior team to implement proper planning timelines. Know what's launching at least 90 days in advance. Plan creative, strategy, and targeting properly.</p>
+                    <p style="margin-top: 15px;"><strong>Better planning = better campaigns = better results.</strong></p>
+                </div>
+            </div>
+            <div class="slide-number">10 / 12</div>
+        </div>
+
+        <!-- Slide 11: Summary -->
+        <div class="slide" data-slide="11">
+            <div class="logo">Albatross</div>
+            <h2>What December Proved</h2>
+            <p class="subtitle" style="margin-bottom: 40px;">The ads work. Traffic nearly doubled in the quietest month of the year.</p>
+            <div class="insight-box" style="max-width: 900px; margin-bottom: 30px;">
+                <p>✅ Green fees continue to be the most reliable driver</p>
+                <p>✅ Dogs Welcome showed hyper-local targeting works (2km radius)</p>
+                <p>✅ Email marketing outperformed industry benchmarks</p>
+            </div>
+            <div class="warning-box">
+                <h3>2026 Focus</h3>
+                <p><strong>1. Close the tracking loop.</strong> Build the system. Attribute revenue.</p>
+                <p style="margin-top: 10px;"><strong>2. We're implementing three-month rolling plans.</strong> Working with senior team to stop the last-minute scramble.</p>
+            </div>
+            <div class="slide-number">11 / 12</div>
+        </div>
+
+        <!-- Slide 12: Closing -->
+        <div class="slide" data-slide="12">
+            <div class="logo">Albatross</div>
+            <h1 style="font-size: clamp(50px, 8vw, 100px);">December<br>delivered</h1>
+            <p class="subtitle">£1,465 invested. Traffic doubled. Momentum building.<br><br>January is a new year and a fresh start to really move the needle and track performance.</p>
+            <div class="slide-number">12 / 12</div>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">‹</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">›</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 12;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const progressFill = document.querySelector('.progress-fill');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            else currentSlide = n;
+            
+            slides.forEach(slide => {
+                slide.classList.remove('active', 'exiting');
+            });
+            
+            slides[currentSlide - 1].classList.add('active');
+            
+            progressFill.style.width = ((currentSlide / totalSlides) * 100) + '%';
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            // Initialize pie chart when reaching slide 4
+            if (currentSlide === 4 && !window.pieChartInitialized) {
+                initPieChart();
+                window.pieChartInitialized = true;
+            }
+        }
+
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll('.slide');
+            if (direction === -1 && currentSlide > 1) {
+                slides[currentSlide - 1].classList.add('exiting');
+            }
+            showSlide(currentSlide + direction);
+        }
+
+        function initPieChart() {
+            const ctx = document.getElementById('campaignPieChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: [
+                        'Green Fees',
+                        'Winter Societies',
+                        'Christmas Lunches',
+                        'Flexible Membership',
+                        'Dogs Welcome'
+                    ],
+                    datasets: [{
+                        data: [617.27, 274.65, 256.10, 171.99, 144.90],
+                        backgroundColor: [
+                            '#2d6a4f',
+                            '#4361ee',
+                            '#ff9e00',
+                            '#f72585',
+                            '#ffd60a'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#0d1f19'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#ffffff',
+                                font: { size: 14 },
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.parsed;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return context.label + ': £' + value.toFixed(2) + ' (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') changeSlide(-1);
+            if (event.key === 'ArrowRight') changeSlide(1);
+        });
+
+        showSlide(1);
+    </script>
+</body>
+</html>
